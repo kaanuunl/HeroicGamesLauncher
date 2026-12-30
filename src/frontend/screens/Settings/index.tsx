@@ -456,7 +456,7 @@ function Settings() {
         },
         {
           label: t('settings.open-config-file', 'Open config file'),
-          onclick: () => window.api.showConfigFileInFolder(appName),
+          onclick: () => window.api.openConfigFile(appName),
           show: !isLogSettings,
           icon: <FileOpen />
         }

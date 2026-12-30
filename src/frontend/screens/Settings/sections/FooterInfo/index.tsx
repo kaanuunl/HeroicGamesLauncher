@@ -7,7 +7,7 @@ export default function FooterInfo() {
   const { t } = useTranslation()
   const { isDefault, appName } = useContext(SettingsContext)
 
-  const openConfigFile = () => window.api.showConfigFileInFolder(appName)
+  const openConfigFile = () => window.api.openConfigFile(appName)
 
   return (
     <div className="settingsFooter">

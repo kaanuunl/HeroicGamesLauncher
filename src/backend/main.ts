@@ -699,16 +699,24 @@ addListener('openSidInfoPage', async () => openUrlOrFile(sidInfoUrl))
 addListener('openCustomThemesWiki', async () =>
   openUrlOrFile(customThemesWikiLink)
 )
-addListener('showConfigFileInFolder', async (event, appName) => {
+
+function getConfigFilePath(appName: string): string {
   if (appName === 'default') {
-    return openUrlOrFile(configPath)
+    return configPath
   }
   const gameConfigPath = path.join(gamesConfigPath, `${appName}.json`)
   if (!existsSync(gameConfigPath)) {
     GameConfig.get(appName).flush()
   }
-  return openUrlOrFile(gameConfigPath)
-})
+  return gameConfigPath
+}
+
+addListener('openConfigFile', async (event, appName) =>
+  openUrlOrFile(getConfigFilePath(appName))
+)
+addListener('showConfigFileInFolder', (event, appName) =>
+  showItemInFolder(getConfigFilePath(appName))
+)
 
 addListener('removeFolder', async (e, [path, folderName]) => {
   removeFolder(path, folderName)

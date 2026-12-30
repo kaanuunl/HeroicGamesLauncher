@@ -119,6 +119,7 @@
             "title": "Run installer"
         },
         "running-setup": "Running installer...",
+        "show_config_file": "Show config file in folder",
         "sideload": {
             "edit": "Edit app/game"
         },

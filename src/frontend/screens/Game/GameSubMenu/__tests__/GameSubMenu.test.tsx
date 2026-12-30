@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { GameInfo } from 'common/types'
 import { ContextType, GameContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -149,7 +149,8 @@ beforeEach(() => {
     api: {
       isAddedToSteam: jest.fn().mockResolvedValue(false),
       shortcutsExists: jest.fn().mockResolvedValue(false),
-      getWikiGameInfo: jest.fn().mockResolvedValue(null)
+      getWikiGameInfo: jest.fn().mockResolvedValue(null),
+      showConfigFileInFolder: jest.fn()
     }
   })
 })
@@ -177,5 +178,21 @@ describe('GamesSubmenu Wine prefix entry', () => {
     renderMenu(true, false, 'crossover')
 
     expect(screen.queryByText('Browse Wine prefix')).toBeNull()
+  })
+})
+
+describe('GamesSubmenu config file entry', () => {
+  it('is hidden for a game that is not installed', () => {
+    renderMenu(false, false)
+
+    expect(screen.queryByText('Show config file in folder')).toBeNull()
+  })
+
+  it('shows the config file of the game in its folder', () => {
+    renderMenu(true, false)
+
+    fireEvent.click(screen.getByText('Show config file in folder'))
+
+    expect(window.api.showConfigFileInFolder).toHaveBeenCalledWith('test-game')
   })
 })

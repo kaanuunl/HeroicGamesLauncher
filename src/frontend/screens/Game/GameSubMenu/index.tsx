@@ -24,6 +24,7 @@ import {
   ArrowUpCircle,
   CircleCheck,
   ExternalLink,
+  FileCog,
   FileSearch,
   FolderOpen,
   HardDriveDownload,
@@ -520,6 +521,14 @@ export default function GamesSubmenu({
           {hasWine && (
             <MenuItem glyph={Wine} onClick={async () => onBrowsePrefix()}>
               {t('button.browse_wine_prefix', 'Browse Wine prefix')}
+            </MenuItem>
+          )}
+          {isInstalled && (
+            <MenuItem
+              glyph={FileCog}
+              onClick={() => window.api.showConfigFileInFolder(appName)}
+            >
+              {t('button.show_config_file', 'Show config file in folder')}
             </MenuItem>
           )}
         </div>
